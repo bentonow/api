@@ -15,7 +15,7 @@ info:
 
         Stats endpoints are limited to 30 requests per hour per IP. Call them from server-side code.
 
-        Guides and examples: https://docs.bentonow.com/
+        Guides and examples: https://bentonow.com/docs/authentication
 servers:
     - url: "https://app.bentonow.com"
       description: Production
@@ -68,6 +68,7 @@ paths:
                 - BasicAuth: []
             tags:
                 - subscribers
+            operationId: importSubscribers
             summary: Import subscribers
             description: |
                 Queue 1 to 1000 subscribers for import or update.
@@ -168,6 +169,7 @@ paths:
                   description: Site UUID.
                   schema:
                       type: string
+            operationId: sendEmails
             summary: Send emails
             description: |
                 Queue up to 60 emails.
@@ -253,6 +255,7 @@ paths:
                 - events
             security:
                 - BasicAuth: []
+            operationId: createEvents
             summary: Create events
             description: |
                 Queue 1 to 1000 events. Each event needs `email` and `type`.
@@ -339,6 +342,7 @@ paths:
                 - broadcasts
             security:
                 - BasicAuth: []
+            operationId: createBroadcasts
             summary: Create broadcasts
             description: |
                 Create up to 15 broadcasts.
@@ -473,6 +477,7 @@ paths:
                 - broadcasts
             security:
                 - BasicAuth: []
+            operationId: listBroadcasts
             summary: List broadcasts
             description: |
                 Returns 10 broadcasts per page.
@@ -515,6 +520,7 @@ paths:
                 - fields
             security:
                 - BasicAuth: []
+            operationId: listFields
             summary: List fields
             description: Returns custom field definitions for the site.
             parameters:
@@ -541,6 +547,7 @@ paths:
                 - fields
             security:
                 - BasicAuth: []
+            operationId: createField
             summary: Create field
             description: Creates a custom field from `field.key`. Spaces in the key become underscores.
             parameters:
@@ -590,6 +597,7 @@ paths:
                 - BasicAuth: []
             tags:
                 - subscribers
+            operationId: searchSubscribers
             summary: Search subscribers
             description: |
                 Search subscribers. Enterprise only.
@@ -698,6 +706,7 @@ paths:
                 - subscribers
             security:
                 - BasicAuth: []
+            operationId: findSubscriber
             summary: Find subscriber
             description: Returns one subscriber by `email` or `uuid`. Returns `{}` when no subscriber matches.
             parameters:
@@ -730,6 +739,7 @@ paths:
         post:
             tags:
                 - subscribers
+            operationId: createSubscriber
             summary: Create subscriber
             description: |
                 Creates a subscriber from `subscriber.email`. Returns 201.
@@ -781,6 +791,7 @@ paths:
                 - tags
             security:
                 - BasicAuth: []
+            operationId: listTags
             summary: List tags
             description: Returns tag definitions for the site.
             parameters:
@@ -807,6 +818,7 @@ paths:
                 - tags
             security:
                 - BasicAuth: []
+            operationId: createTag
             summary: Create tag
             description: Creates a tag from `tag.name`.
             parameters:
@@ -855,6 +867,7 @@ paths:
                 - tags
             security:
                 - BasicAuth: []
+            operationId: discardOrRestoreTag
             summary: Discard or restore tag
             description: Toggles discard on the tag named in `tag.name`. The path `id` is required by the URL and is not used for lookup.
             parameters:
@@ -904,6 +917,7 @@ paths:
                 - subscribers
             security:
                 - BasicAuth: []
+            operationId: queueSubscriberCommands
             summary: Queue subscriber commands
             description: |
                 Queue up to 100 commands. Commands run in the background. The response is the number queued, not a subscriber object.
@@ -988,6 +1002,7 @@ paths:
                 - segments
             security:
                 - BasicAuth: []
+            operationId: listSegments
             summary: List segments
             description: Returns kept segments for the site.
             parameters:
@@ -1015,6 +1030,7 @@ paths:
                 - segments
             security:
                 - BasicAuth: []
+            operationId: getSegment
             summary: Get segment
             description: Returns one kept segment. Returns 404 when the segment is discarded or belongs to another site.
             parameters:
@@ -1049,6 +1065,7 @@ paths:
                 - segments
             security:
                 - BasicAuth: []
+            operationId: matchSegment
             summary: Match segment
             description: Checks whether an email matches the segment. Limited to 120 requests per minute per segment.
             parameters:
@@ -1111,6 +1128,7 @@ paths:
                 - sequences
             security:
                 - BasicAuth: []
+            operationId: listSequences
             summary: List sequences
             description: Returns kept sequences and their email templates.
             parameters:
@@ -1138,6 +1156,7 @@ paths:
                 - sequences
             security:
                 - BasicAuth: []
+            operationId: createSequenceEmail
             summary: Create sequence email
             description: Adds an email template to a sequence. `subject` and `html` are required.
             parameters:
@@ -1220,6 +1239,7 @@ paths:
                 - workflows
             security:
                 - BasicAuth: []
+            operationId: listWorkflows
             summary: List workflows
             description: Returns workflows for the site. Read-only. `id` is the workflow prefix id.
             parameters:
@@ -1248,6 +1268,7 @@ paths:
                 - emails
             security:
                 - BasicAuth: []
+            operationId: getEmailTemplate
             summary: Get email template
             description: Returns one email template that belongs to the site.
             parameters:
@@ -1284,6 +1305,7 @@ paths:
                 - emails
             security:
                 - BasicAuth: []
+            operationId: updateEmailTemplate
             summary: Update email template
             description: Updates subject, html, or editor type for one template.
             parameters:
@@ -1348,6 +1370,7 @@ paths:
                 - subscribers
             security:
                 - BasicAuth: []
+            operationId: createDataDeletionRequest
             summary: Create data deletion request
             description: Queues anonymization for one visitor on the site.
             parameters:
@@ -1417,6 +1440,7 @@ paths:
                 - stats
             security:
                 - BasicAuth: []
+            operationId: getSiteStats
             summary: Get site stats
             description: Returns user, subscriber, and unsubscriber counts for the site. Call from server-side code only.
             parameters:
@@ -1447,6 +1471,7 @@ paths:
                 - stats
             security:
                 - BasicAuth: []
+            operationId: getSegmentStats
             summary: Get segment stats
             description: Returns user, subscriber, and unsubscriber counts for one segment. Call from server-side code only.
             parameters:
@@ -1483,6 +1508,7 @@ paths:
                 - stats
             security:
                 - BasicAuth: []
+            operationId: getReportStats
             summary: Get report stats
             description: Returns data for one saved report. Call from server-side code only.
             parameters:
@@ -1523,6 +1549,7 @@ paths:
                 - stats
             security:
                 - BasicAuth: []
+            operationId: getAdsStats
             summary: Get ads stats
             description: |
                 Returns signup, customer, and revenue attribution by UTM or ad dimension.
@@ -1614,6 +1641,7 @@ paths:
                 - experimental
             security:
                 - BasicAuth: []
+            operationId: searchBlacklists
             summary: Search blacklists
             description: Checks a domain or IPv4 address against reputation blacklists. Send `domain` or `ip`. Does not require `site_uuid`.
             parameters:
@@ -1652,6 +1680,7 @@ paths:
                 - experimental
             security:
                 - BasicAuth: []
+            operationId: validateEmail
             summary: Validate email
             description: |
                 Conservative signup check. Prefers `valid: true` when a lookup times out.
@@ -1693,6 +1722,7 @@ paths:
                 - experimental
             security:
                 - BasicAuth: []
+            operationId: moderateContent
             summary: Moderate content
             description: Checks a short text payload for links, injection, and similar risk. Does not require `site_uuid`.
             requestBody:
@@ -1729,6 +1759,7 @@ paths:
                 - experimental
             security:
                 - BasicAuth: []
+            operationId: guessGender
             summary: Guess gender
             description: Best-effort gender guess from a name. Works best with US first names. Does not require `site_uuid`.
             requestBody:
@@ -1761,6 +1792,7 @@ paths:
                 - experimental
             security:
                 - BasicAuth: []
+            operationId: geolocateIp
             summary: Geolocate IP
             description: |
                 Legacy geolocation endpoint. GeoIP lookup is disabled. Always returns `{}`.
@@ -1787,6 +1819,7 @@ paths:
                 - experimental
             security:
                 - BasicAuth: []
+            operationId: validateEmailWithJessesRuleset
             summary: Validate email with Jesse's ruleset
             description: Stricter signup review. Does not require `site_uuid`.
             requestBody:
@@ -1827,6 +1860,7 @@ paths:
                 - delivery
             security:
                 - BasicAuth: []
+            operationId: getDeliveryReport
             summary: Delivery report
             description: |
                 Delivery report for the site. Defaults to the last 24 hours.
@@ -1905,6 +1939,7 @@ paths:
                 - delivery
             security:
                 - BasicAuth: []
+            operationId: listRecipientDeliveryEvents
             summary: Recipient delivery events
             description: |
                 Delivery events for one recipient. Defaults to the last 30 days.
@@ -1998,6 +2033,7 @@ paths:
                 - chat
             security:
                 - BasicAuth: []
+            operationId: listConversations
             summary: List conversations
             description: Returns conversations for the site. Conversation ids are the Chat display ids shown in conversation URLs.
             parameters:
@@ -2063,6 +2099,7 @@ paths:
                 - chat
             security:
                 - BasicAuth: []
+            operationId: listConversationsByEmail
             summary: List conversations by email
             description: Returns the contact and their conversations.
             parameters:
@@ -2105,6 +2142,7 @@ paths:
                 - chat
             security:
                 - BasicAuth: []
+            operationId: getConversation
             summary: Get conversation
             description: Returns one conversation and its recent messages.
             parameters:
@@ -2141,6 +2179,7 @@ paths:
                 - chat
             security:
                 - BasicAuth: []
+            operationId: listInboxes
             summary: List inboxes
             description: Returns inboxes for the site. Use an inbox `id` when starting a conversation.
             parameters:
@@ -2171,6 +2210,7 @@ paths:
                 - chat
             security:
                 - BasicAuth: []
+            operationId: startConversation
             summary: Start a conversation
             description: Starts or continues a conversation for a contact email. Call GET /api/v1/chat/inboxes first to get an `inbox_id`.
             parameters:
@@ -2225,6 +2265,7 @@ paths:
                 - chat
             security:
                 - BasicAuth: []
+            operationId: sendConversationReply
             summary: Send a reply
             description: Sends a public reply in an existing conversation.
             parameters:
@@ -2271,6 +2312,7 @@ paths:
                 - chat
             security:
                 - BasicAuth: []
+            operationId: createPrivateNote
             summary: Create a private note
             description: Adds a private note. Notes stay in the thread and are not sent to the customer. `message.private` is always true.
             parameters:
@@ -2317,6 +2359,7 @@ paths:
                 - chat
             security:
                 - BasicAuth: []
+            operationId: updateConversationStatus
             summary: Update conversation status
             description: Sets conversation status to `open`, `resolved`, `pending`, or `snoozed`.
             parameters:
